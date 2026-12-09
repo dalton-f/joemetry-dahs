@@ -1,0 +1,25 @@
+class_name Player
+extends CharacterBody2D
+
+# Normal speed value comes from 96 * 10.386 where 96 is the standardised width of each tile in game
+# and 10.386 represents how many tiles we expect the player to pass in a second
+const SPEED = 997.056
+
+# Gravity and jump velocity have a relationship defined by h = v^2 / 2g
+# where h = 2.148 * 96 = 206.208 (just over 2 tiles in pixels) meaning it can be rearranged
+# and solved for either velocity or gravity
+const GRAVITY = 9000.0
+const JUMP_VELOCITY = -1926.19
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	velocity.x = SPEED
+	
+	move_and_slide()
