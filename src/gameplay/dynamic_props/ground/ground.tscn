@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bk0306725ehug"]
+
+[ext_resource type="Texture2D" uid="uid://vp6quta8tccx" path="res://assets/textures/individual/ground.png" id="1_d0yxc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0yxc"]
+size = Vector2(3840, 120)
+
+[node name="Ground" type="StaticBody2D" unique_id=1453230204]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2095287170]
+texture = ExtResource("1_d0yxc")
+centered = false
+offset = Vector2(0, 960)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=237720877]
+position = Vector2(1920, 1020)
+shape = SubResource("RectangleShape2D_d0yxc")
