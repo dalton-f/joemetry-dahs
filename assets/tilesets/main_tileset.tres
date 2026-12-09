@@ -1,0 +1,58 @@
+[gd_resource type="TileSet" format=3 uid="uid://0ooulncu80b6"]
+
+[ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_fwfxx"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rb54"]
+texture = ExtResource("1_fwfxx")
+texture_region_size = Vector2i(96, 96)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-48, -48, 48, -48, 48, 48, -48, 48)
+2:0/0 = 0
+3:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-13.714287, 27.428574, 13.714287, 27.428574, 13.714287, 48, -13.714287, 48)
+1:1/0 = 0
+4:2/0 = 0
+6:2/0 = 0
+2:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-48, -27.428572, 48, -27.428572, 48, 34.285713, -48, 34.285713)
+1:4/0 = 0
+5:4/0 = 0
+5:4/0/physics_layer_1/polygon_0/points = PackedVector2Array(-13.714287, 6.8571434, 13.714287, 6.8571434, 13.714287, 48, -13.714287, 48)
+1:6/0 = 0
+2:6/0 = 0
+4:0/size_in_atlas = Vector2i(1, 2)
+4:0/0 = 0
+6:0/size_in_atlas = Vector2i(2, 2)
+6:0/0 = 0
+5:1/size_in_atlas = Vector2i(1, 2)
+5:1/0 = 0
+7:2/size_in_atlas = Vector2i(1, 2)
+7:2/0 = 0
+6:4/size_in_atlas = Vector2i(2, 2)
+6:4/0 = 0
+2:1/size_in_atlas = Vector2i(1, 2)
+2:1/0 = 0
+3:1/size_in_atlas = Vector2i(1, 2)
+3:1/0 = 0
+3:3/size_in_atlas = Vector2i(1, 2)
+3:3/0 = 0
+4:3/size_in_atlas = Vector2i(1, 2)
+4:3/0 = 0
+0:2/size_in_atlas = Vector2i(2, 2)
+0:2/0 = 0
+2:4/size_in_atlas = Vector2i(1, 2)
+2:4/0 = 0
+3:6/size_in_atlas = Vector2i(1, 2)
+3:6/0 = 0
+0:6/size_in_atlas = Vector2i(1, 2)
+0:6/0 = 0
+
+[resource]
+tile_size = Vector2i(96, 96)
+physics_layer_0/collision_layer = 4
+physics_layer_1/collision_layer = 8
+sources/0 = SubResource("TileSetAtlasSource_1rb54")

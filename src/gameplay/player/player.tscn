@@ -6,8 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64h4j"]
 size = Vector2(96, 96)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ck6d0"]
+size = Vector2(96, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2146"]
+size = Vector2(100, 100)
+
 [node name="Player" type="CharacterBody2D" unique_id=1874209470]
-collision_mask = 2
+collision_mask = 6
 script = ExtResource("1_64h4j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1157969182]
@@ -27,3 +33,22 @@ drag_top_margin = 0.75
 drag_right_margin = 0.6
 drag_bottom_margin = 0.0
 editor_draw_drag_margin = true
+
+[node name="SurfaceSafeArea2D" type="Area2D" parent="." unique_id=2105514990]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SurfaceSafeArea2D" unique_id=1189865547]
+visible = false
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_ck6d0")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="OmnidirectionalDetectionArea2D" type="Area2D" parent="." unique_id=1333604164]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OmnidirectionalDetectionArea2D" unique_id=1586645901]
+visible = false
+shape = SubResource("RectangleShape2D_k2146")
+
+[connection signal="body_entered" from="SurfaceSafeArea2D" to="." method="_on_surface_safe_area_2d_body_entered"]
+[connection signal="body_entered" from="OmnidirectionalDetectionArea2D" to="." method="_on_omnidirectional_detection_area_2d_body_entered"]

@@ -17,7 +17,11 @@ const ROTATION_SPEED = PI * 2.0
 const ROTATION_STEP = PI / 2.0
 const ROTATION_SNAP_SPEED: float = 20.0
 
-var gravity_direction = 1
+const RESPAWN_DELAY: float = 0.5
+
+var gravity_direction: int = 1
+
+var is_dead: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -45,3 +49,25 @@ func _physics_process(delta: float) -> void:
 	velocity.x = SPEED
 	
 	move_and_slide()
+
+func _handle_death() -> void:
+	if is_dead:
+		return
+
+	is_dead = true
+
+	var tree = get_tree()
+
+	if tree.current_scene:
+		tree.paused = true
+
+		await tree.create_timer(RESPAWN_DELAY, true, false, true).timeout
+
+		tree.paused = false
+		tree.reload_current_scene()
+
+func _on_surface_safe_area_2d_body_entered(_body: Node2D) -> void:
+	_handle_death()
+
+func _on_omnidirectional_detection_area_2d_body_entered(_body: Node2D) -> void:
+	_handle_death()

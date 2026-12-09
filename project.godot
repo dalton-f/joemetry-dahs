@@ -38,6 +38,8 @@ jump={
 
 2d_physics/layer_1="player"
 2d_physics/layer_2="inert"
+2d_physics/layer_3="surface safe killables"
+2d_physics/layer_4="omnidirectional killables"
 
 [physics]
 
