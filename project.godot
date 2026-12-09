@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="joemetry-dahs"
+run/main_scene="uid://cygd3cfojiec3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -34,3 +35,4 @@ window/stretch/aspect="expand"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.15294118, 0.3764706, 0.7176471, 1)
