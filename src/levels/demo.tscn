@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cygd3cfojiec3"]
+
+[ext_resource type="PackedScene" uid="uid://bk0306725ehug" path="res://src/gameplay/dynamic_props/ground/ground.tscn" id="1_712cs"]
+[ext_resource type="PackedScene" uid="uid://c6hdf8hmhkklb" path="res://src/gameplay/player/player.tscn" id="2_c0tqp"]
+
+[node name="Demo" type="Node2D" unique_id=1630167252]
+
+[node name="Ground" parent="." unique_id=1453230204 instance=ExtResource("1_712cs")]
+
+[node name="Player" parent="." unique_id=1874209470 instance=ExtResource("2_c0tqp")]
+position = Vector2(48, 913)
