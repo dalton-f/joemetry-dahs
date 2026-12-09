@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bk0306725ehug"]
 
 [ext_resource type="Texture2D" uid="uid://vp6quta8tccx" path="res://assets/textures/individual/ground.png" id="1_d0yxc"]
+[ext_resource type="Script" uid="uid://dnh3x76ytsjaa" path="res://src/gameplay/dynamic_props/ground/ground.gd" id="1_u8uwd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0yxc"]
 size = Vector2(3840, 120)
 
 [node name="Ground" type="StaticBody2D" unique_id=1453230204]
+script = ExtResource("1_u8uwd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2095287170]
 texture = ExtResource("1_d0yxc")
