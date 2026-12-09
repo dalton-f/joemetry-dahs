@@ -17,7 +17,7 @@ texture = ExtResource("1_kh5p4")
 shape = SubResource("RectangleShape2D_64h4j")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1264963263]
-offset = Vector2(910, -370)
+offset = Vector2(912, -373)
 process_callback = 0
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
