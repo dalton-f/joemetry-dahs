@@ -1,6 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://0ooulncu80b6"]
 
 [ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_fwfxx"]
+[ext_resource type="PackedScene" uid="uid://cretlb5j3gmfl" path="res://src/gameplay/interactables/orbs/yellow_orb/yellow_orb.tscn" id="2_lxup0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rb54"]
 texture = ExtResource("1_fwfxx")
@@ -12,7 +13,7 @@ texture_region_size = Vector2i(96, 96)
 3:0/0 = 0
 5:0/0 = 0
 0:1/0 = 0
-0:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-13.714287, 27.428574, 13.714287, 27.428574, 13.714287, 48, -13.714287, 48)
+0:1/0/physics_layer_1/polygon_0/points = PackedVector2Array(-13.714287, 6.8571434, 13.714287, 6.8571434, 13.714287, 48, -13.714287, 48)
 1:1/0 = 0
 4:2/0 = 0
 6:2/0 = 0
@@ -51,8 +52,13 @@ texture_region_size = Vector2i(96, 96)
 0:6/size_in_atlas = Vector2i(1, 2)
 0:6/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvuvs"]
+resource_name = "interactables"
+scenes/1/scene = ExtResource("2_lxup0")
+
 [resource]
 tile_size = Vector2i(96, 96)
 physics_layer_0/collision_layer = 4
 physics_layer_1/collision_layer = 8
 sources/0 = SubResource("TileSetAtlasSource_1rb54")
+sources/1 = SubResource("TileSetScenesCollectionSource_hvuvs")
