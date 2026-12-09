@@ -1,0 +1,22 @@
+class_name Orb
+extends Interactable
+
+enum OrbType {
+	PINK,
+	YELLOW,
+	RED,
+	BLUE
+}
+
+@export var orb_type: OrbType = OrbType.PINK
+
+func interact(player: CharacterBody2D) -> void:
+	match orb_type:
+		OrbType.PINK:
+			player.handle_jump(0.75)
+
+		OrbType.YELLOW:
+			player.handle_jump(1.0)
+
+		OrbType.RED:
+			player.handle_jump(1.4)
