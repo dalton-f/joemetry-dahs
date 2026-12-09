@@ -3,30 +3,34 @@ extends CharacterBody2D
 
 # Normal speed value comes from 96 * 10.386 where 96 is the standardised width of each tile in game
 # and 10.386 represents how many tiles we expect the player to pass in a second
-const SPEED = 997.056
+const SPEED: float = 997.056
 
 # Gravity and jump velocity have a relationship defined by h = v^2 / 2g
 # where h = 2.148 * 96 = 206.208 (just over 2 tiles in pixels) meaning it can be rearranged
 # and solved for either velocity or gravity
-const GRAVITY = 9000.0
-const JUMP_VELOCITY = -1926.19
+const GRAVITY: float = 9000.0
+const JUMP_VELOCITY: float = -1926.19	
 
 # 360 degrees in radians
-const ROTATION_SPEED = PI * 2.0
+const ROTATION_SPEED: float = PI * 2.0
 # 90 degrees in radians
-const ROTATION_STEP = PI / 2.0
+const ROTATION_STEP: float = PI / 2.0
 const ROTATION_SNAP_SPEED: float = 20.0
 
 const RESPAWN_DELAY: float = 0.5
 
+const BUFFER_TIME: float = 0.15
+
+# Tracks gravity direction for upside gameplay and up vector handling
 var gravity_direction: int = 1
 
+# Tracks if the player is dead to prevent multiple deaths from one killable object
 var is_dead: bool = false
 
 var jump_buffered: bool = false
-var buffer_time: float = 0.15
 var buffer_timer: float = 0.0
 
+# Tracks current nearby interactable to work with jump buffering system
 var nearby_interactable: Interactable = null
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -44,7 +48,7 @@ func _physics_process(delta: float) -> void:
 	# Buffer input only while airborne.
 	if Input.is_action_just_pressed("jump") and not grounded:
 		jump_buffered = true
-		buffer_timer = buffer_time
+		buffer_timer = BUFFER_TIME
 
 	_handle_buffered_input(delta)
 	
@@ -59,14 +63,13 @@ func _physics_process(delta: float) -> void:
 		var target_rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, ROTATION_SNAP_SPEED * delta)
 		
-	# Handle jump.
-	if Input.is_action_pressed("jump") and grounded:
-		handle_jump()
 		
 	velocity.x = SPEED
 	
 	move_and_slide()
 
+# Public function to allow interactables to force the player to jump with
+# differing multipliers
 func handle_jump(multiplier: float = 1.0) -> void:
 	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
 
@@ -90,29 +93,41 @@ func _handle_buffered_input(delta: float) -> void:
 	if not jump_buffered:
 		return
 
-	# Activate nearby INPUT interactables.
+	# Activate nearby activation type input interactable
 	if nearby_interactable:
 		nearby_interactable.interact(self)
 		jump_buffered = false
 		return
 
-	# Decrease buffer timer.
+	# Decrease buffer timer
 	buffer_timer -= delta
 
 	if buffer_timer <= 0:
 		jump_buffered = false
 
+# Due to the layering and hitbox shapes, this just needs to handle death
+# Surface safe killables like platforms that should be safe for the player to
+# land on their surface (gravity dependant) but kill you otherwise
+# ie. if you hit your head into them or crash into the side of them
 func _on_surface_safe_hitbox_body_entered(_body: Node2D) -> void:
 	_handle_death()
 	
 func _on_omnidirectional_detection_area_body_entered(body: Node2D) -> void:
+	# Kill the player if the detected body isn't an interactable.
+	# This handles killable objects that should kill the player no matter the direction
+	# (like spikes)
 	if body is not Interactable:
 		_handle_death()
 		return
 	
+	# Immediately activate any interactables triggered by collision.
+	# eg. pads and portals
 	if body.activation_type == Interactable.ActivationType.COLLISION:
 		body.interact(self)
-		
+	
+	# Store interactables that require player input for activation.
+	# This allows them to be activated by the player's input at any point
+	# while the player remains inside the detection area.
 	if body.activation_type == Interactable.ActivationType.INPUT:
 		nearby_interactable = body
 
