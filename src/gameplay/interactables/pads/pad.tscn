@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_rh22g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ku47l"]
-size = Vector2(92, 30)
+size = Vector2(92, 60)
 
 [node name="Pad" type="StaticBody2D" unique_id=1560983941]
 collision_layer = 16
@@ -13,8 +13,9 @@ script = ExtResource("1_ku47l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=328188930]
 texture = ExtResource("1_rh22g")
+offset = Vector2(0, 36)
 region_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480341886]
-position = Vector2(0, -2)
+position = Vector2(0, 19)
 shape = SubResource("RectangleShape2D_ku47l")
