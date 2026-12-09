@@ -44,11 +44,14 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_pressed("jump") and grounded:
-		velocity.y = JUMP_VELOCITY * gravity_direction
+		handle_jump()
 
 	velocity.x = SPEED
 	
 	move_and_slide()
+
+func handle_jump(multiplier: float = 1.0) -> void:
+	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
 
 func _handle_death() -> void:
 	if is_dead:
@@ -69,5 +72,8 @@ func _handle_death() -> void:
 func _on_surface_safe_area_2d_body_entered(_body: Node2D) -> void:
 	_handle_death()
 
-func _on_omnidirectional_detection_area_2d_body_entered(_body: Node2D) -> void:
-	_handle_death()
+func _on_omnidirectional_detection_area_2d_body_entered(body: Node2D) -> void:
+	if body is not Interactable:
+		_handle_death()
+	
+	print("interactable")
