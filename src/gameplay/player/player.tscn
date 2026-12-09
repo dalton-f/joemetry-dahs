@@ -24,3 +24,4 @@ drag_left_margin = 1.0
 drag_top_margin = 0.75
 drag_right_margin = 0.6
 drag_bottom_margin = 0.0
+editor_draw_drag_margin = true
