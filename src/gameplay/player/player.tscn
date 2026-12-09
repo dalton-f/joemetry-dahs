@@ -38,7 +38,6 @@ editor_draw_drag_margin = true
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SurfaceSafeHitbox" unique_id=1189865547]
-visible = false
 position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_ck6d0")
 debug_color = Color(1, 0, 0, 0.41960785)

@@ -34,6 +34,7 @@ var buffer_timer: float = 0.0
 var nearby_interactable: Interactable = null
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var surface_safe_hitbox: Area2D = $SurfaceSafeHitbox
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -72,6 +73,21 @@ func _physics_process(delta: float) -> void:
 # differing multipliers
 func handle_jump(multiplier: float = 1.0) -> void:
 	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
+
+# Flips internal gravity direction, 
+# as well as insuring the up vector of the player is correct
+func flip_gravity() -> void:
+	gravity_direction *= -1
+	
+	# Flip surface safe hitbox so that the hitboxes work accurately when upside down
+	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
+	
+	var opposite_gravity = gravity_direction * -1
+
+	up_direction = Vector2(0, opposite_gravity)
+
+	# Reset vertical velocity to prevent any weirdness with blue orbs/pads
+	velocity.y = 0
 
 func _handle_death() -> void:
 	if is_dead:
