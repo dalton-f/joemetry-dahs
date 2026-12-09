@@ -1,7 +1,7 @@
 class_name Ground
 extends StaticBody2D
 
-const GROUND_REPOSITION_MARGIN: float = 100.0
+const GROUND_REPOSITION_MARGIN: float = 150.0
 
 var camera: Camera2D
 var viewport_width: float
