@@ -23,6 +23,12 @@ var gravity_direction: int = 1
 
 var is_dead: bool = false
 
+var jump_buffered: bool = false
+var buffer_time: float = 0.15
+var buffer_timer: float = 0.0
+
+var nearby_interactable: Interactable = null
+
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
@@ -30,6 +36,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var grounded = is_on_floor() 
+	
+	# Standard jump (no buffering).
+	if Input.is_action_just_pressed("jump") and grounded:
+		handle_jump()
+
+	# Buffer input only while airborne.
+	if Input.is_action_just_pressed("jump") and not grounded:
+		jump_buffered = true
+		buffer_timer = buffer_time
+
+	_handle_buffered_input(delta)
 	
 	# Add the gravity.
 	if not grounded:
@@ -41,11 +58,11 @@ func _physics_process(delta: float) -> void:
 		# Snap when landing
 		var target_rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, ROTATION_SNAP_SPEED * delta)
-
+		
 	# Handle jump.
 	if Input.is_action_pressed("jump") and grounded:
 		handle_jump()
-
+		
 	velocity.x = SPEED
 	
 	move_and_slide()
@@ -69,11 +86,36 @@ func _handle_death() -> void:
 		tree.paused = false
 		tree.reload_current_scene()
 
-func _on_surface_safe_area_2d_body_entered(_body: Node2D) -> void:
-	_handle_death()
+func _handle_buffered_input(delta: float) -> void:
+	if not jump_buffered:
+		return
 
-func _on_omnidirectional_detection_area_2d_body_entered(body: Node2D) -> void:
+	# Activate nearby INPUT interactables.
+	if nearby_interactable:
+		nearby_interactable.interact(self)
+		jump_buffered = false
+		return
+
+	# Decrease buffer timer.
+	buffer_timer -= delta
+
+	if buffer_timer <= 0:
+		jump_buffered = false
+
+func _on_surface_safe_hitbox_body_entered(_body: Node2D) -> void:
+	_handle_death()
+	
+func _on_omnidirectional_detection_area_body_entered(body: Node2D) -> void:
 	if body is not Interactable:
 		_handle_death()
+		return
 	
-	print("interactable")
+	if body.activation_type == Interactable.ActivationType.COLLISION:
+		body.interact(self)
+		
+	if body.activation_type == Interactable.ActivationType.INPUT:
+		nearby_interactable = body
+
+func _on_omnidirectional_detection_area_body_exited(body: Node2D) -> void:
+	if body == nearby_interactable:
+		nearby_interactable = null
