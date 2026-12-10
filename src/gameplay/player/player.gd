@@ -11,28 +11,31 @@ const SPEED: float = 997.056
 const GRAVITY: float = 9000.0
 const JUMP_VELOCITY: float = -1926.19	
 
-# 360 degrees in radians
+# Rotation values are defined in radians.
 const ROTATION_SPEED: float = PI * 2.0
-# 90 degrees in radians
 const ROTATION_STEP: float = PI / 2.0
 const ROTATION_SNAP_SPEED: float = 20.0
 
-const RESPAWN_DELAY: float = 0.5
+const DEATH_FADE_DURATION: float = 0.25
+const DEATH_RESPAWN_DELAY: float = 0.5
 
 const BUFFER_TIME: float = 0.15
 
-# Tracks gravity direction for upside gameplay and up vector handling
+# Determines the direction in which gravity is applied.
+#  1 = normal gravity
+# -1 = inverted gravity
 var gravity_direction: int = 1
 
 var speed_multiplier: float = 1.0
 
-# Tracks if the player is dead to prevent multiple deaths from one killable object
+# Prevents repeated death handling while the death sequence is in progress.
 var is_dead: bool = false
 
+# Tracks buffered jump input and the remaining time before it expires.
 var jump_buffered: bool = false
 var buffer_timer: float = 0.0
 
-# Tracks current nearby interactable to work with jump buffering system
+# Stores the interactable currently within the player's detection area.
 var nearby_interactable: Interactable = null
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -42,10 +45,11 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _physics_process(delta: float) -> void:
-	var grounded = is_on_floor() 
+	var grounded: bool = is_on_floor()
 	
-	# Standard jump (no buffering).
-	if Input.is_action_just_pressed("jump") and grounded:
+	# Handle immediate jump input when grounded.
+	if Input.is_action_pressed("jump") and grounded:
+		# Prioritise nearby input interactables over a standard jump.
 		if nearby_interactable:
 			nearby_interactable.interact(self)
 		else:
@@ -58,105 +62,113 @@ func _physics_process(delta: float) -> void:
 
 	_handle_buffered_input(delta)
 	
-	# Add the gravity.
+	# Apply gravity while airborne and rotate the sprite in the direction of gravity.
 	if not grounded:
 		velocity.y += (GRAVITY * gravity_direction) * delta
 		
-		# Rotate while airborne
 		sprite.rotation += (ROTATION_SPEED * gravity_direction) * delta
 	else:
-		# Snap when landing
-		var target_rotation = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
+		# Smoothly align the sprite to the nearest 90-degree rotation when grounded.
+		var target_rotation: float = round(sprite.rotation / ROTATION_STEP) * ROTATION_STEP
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, ROTATION_SNAP_SPEED * delta)
 		
-		
+	# Maintain constant horizontal movement at the current speed multiplier.
 	velocity.x = SPEED * speed_multiplier
 	
 	move_and_slide()
 
-# Public function to allow interactables to force the player to jump with
-# differing multipliers
+# Applies a jump using an optional velocity multiplier.
+# The gravity direction determines whether the jump travels upwards or downwards.
 func handle_jump(multiplier: float = 1.0) -> void:
 	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
 
-# Changes gravity direction.
-# -1 = inverted gravity
-#  1 = normal gravity
+# Changes the direction of gravity and updates the player's orientation accordingly.
+# Pass 0 to toggle gravity, 1 for normal gravity or -1 for inverted gravity.
 func set_gravity(direction: int = 0) -> void:
 	# Determine gravity direction
 	if direction == 0:
 		gravity_direction *= -1
 	else:
-		gravity_direction = direction
+		gravity_direction = signi(direction)
 
-	# Flip surface safe hitbox
+	# Rotate the surface-safe hitbox to match the new gravity direction.
 	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
 
-	# Update player up direction
+	# Update the player's up direction to oppose gravity.
 	var opposite_gravity = gravity_direction * -1
 	up_direction = Vector2(0, opposite_gravity)
 
-	# Reset vertical velocity
+	# Prevent existing vertical momentum from carrying over after the gravity change.
 	velocity.y = 0
 
+# Handles the player's death sequence, including the fade-out and scene reload.
 func _handle_death() -> void:
 	if is_dead:
 		return
 
 	is_dead = true
+	
+	# Fade the sprite to fully transparent.
+	var tween = create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(sprite, "modulate:a", 0.0, DEATH_FADE_DURATION)
 
 	var tree = get_tree()
 
+	# Pause gameplay while allowing the death timer and fade tween to continue.
 	if tree.current_scene:
 		tree.paused = true
 
-		await tree.create_timer(RESPAWN_DELAY, true, false, true).timeout
+		await tree.create_timer(DEATH_RESPAWN_DELAY, true, false, true).timeout
 
+		# Resume the scene tree before reloading the current scene.
 		tree.paused = false
 		tree.reload_current_scene()
 
+# Processes buffered jump input while it remains valid.
 func _handle_buffered_input(delta: float) -> void:
 	if not jump_buffered:
 		return
+		
+	# Decrease the remaining buffer duration.
+	buffer_timer -= delta
 
-	# Activate nearby activation type input interactable
+	# Prioritise input interactables while one is within detection range.
 	if nearby_interactable:
 		nearby_interactable.interact(self)
 		jump_buffered = false
 		return
 
-	# Decrease buffer timer
-	buffer_timer -= delta
-
+	# Discard the buffered input once its duration expires.
 	if buffer_timer <= 0:
 		jump_buffered = false
 
-# Due to the layering and hitbox shapes, this just needs to handle death
-# Surface safe killables like platforms that should be safe for the player to
-# land on their surface (gravity dependant) but kill you otherwise
-# ie. if you hit your head into them or crash into the side of them
+# Handles objects that are only safe to touch on the surface facing against gravity.
+# Contact with their sides or the opposite surface results in player death.
 func _on_surface_safe_hitbox_body_entered(_body: Node2D) -> void:
 	_handle_death()
 	
 func _on_omnidirectional_detection_area_body_entered(body: Node2D) -> void:
-	# Kill the player if the detected body isn't an interactable.
-	# This handles killable objects that should kill the player no matter the direction
-	# (like spikes)
+	if is_dead:
+		return
+		
+	# Any non-interactable body entering this area immediately kills the player.
+	# This is intended for hazards that are dangerous regardless of contact direction.
 	if body is not Interactable:
 		_handle_death()
 		return
 	
-	# Immediately activate any interactables triggered by collision.
+	# Automatically activate interactables configured for collision-based activation.
 	# eg. pads and portals
 	if body.activation_type == Interactable.ActivationType.COLLISION:
 		body.interact(self)
 	
-	# Store interactables that require player input for activation.
-	# This allows them to be activated by the player's input at any point
-	# while the player remains inside the detection area.
+	# Track interactables configured for input-based activation so they can be
+	# activated by the player's jump input while within detection range.
 	if body.activation_type == Interactable.ActivationType.INPUT:
 		nearby_interactable = body
 
 func _on_omnidirectional_detection_area_body_exited(body: Node2D) -> void:
+	# Clear the reference when the tracked interactable leaves detection range.
 	if body == nearby_interactable:
 		nearby_interactable = null
