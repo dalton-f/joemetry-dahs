@@ -6,4 +6,4 @@
 orb_type = 5
 
 [node name="Sprite2D" parent="." index="0" unique_id=1573296031]
-region_rect = Rect2(481, 1, 96, 96)
+region_rect = Rect2(481, 1, 95, 94)
