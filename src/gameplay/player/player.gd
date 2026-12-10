@@ -24,6 +24,8 @@ const BUFFER_TIME: float = 0.15
 # Tracks gravity direction for upside gameplay and up vector handling
 var gravity_direction: int = 1
 
+var speed_multiplier: float = 1.0
+
 # Tracks if the player is dead to prevent multiple deaths from one killable object
 var is_dead: bool = false
 
@@ -68,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, ROTATION_SNAP_SPEED * delta)
 		
 		
-	velocity.x = SPEED
+	velocity.x = SPEED * speed_multiplier
 	
 	move_and_slide()
 

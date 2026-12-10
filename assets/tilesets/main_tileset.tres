@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_fwfxx"]
 [ext_resource type="PackedScene" uid="uid://cykwkrr05x3oe" path="res://src/gameplay/interactables/pads/pink_pad/pink_pad.tscn" id="2_d41ek"]
+[ext_resource type="PackedScene" uid="uid://b58y2tctbmp0l" path="res://src/gameplay/interactables/portals/speed_portals/slow_speed_portal/slow_speed_portal.tscn" id="2_f5tv5"]
 [ext_resource type="PackedScene" uid="uid://cretlb5j3gmfl" path="res://src/gameplay/interactables/orbs/yellow_orb/yellow_orb.tscn" id="2_lxup0"]
 [ext_resource type="PackedScene" uid="uid://tinr4kltrenp" path="res://src/gameplay/interactables/pads/yellow_pad/yellow_pad.tscn" id="3_hvuvs"]
 [ext_resource type="PackedScene" uid="uid://c73dg28xc02j8" path="res://src/gameplay/interactables/pads/red_pad/red_pad.tscn" id="3_jdtsc"]
@@ -11,6 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://csfcwmg8py2hn" path="res://src/gameplay/interactables/orbs/pink_orb/pink_orb.tscn" id="4_xlshd"]
 [ext_resource type="PackedScene" uid="uid://djl6vell3llsb" path="res://src/gameplay/interactables/orbs/red_orb/red_orb.tscn" id="5_d41ek"]
 [ext_resource type="PackedScene" uid="uid://c2v2k5w02aros" path="res://src/gameplay/interactables/orbs/green_orb/green_orb.tscn" id="5_h4c70"]
+[ext_resource type="PackedScene" uid="uid://dscvui17gourv" path="res://src/gameplay/interactables/portals/speed_portals/triple_speed_portal/triple_speed_portal.tscn" id="7_glbe7"]
+[ext_resource type="PackedScene" uid="uid://c831qf28gbpkv" path="res://src/gameplay/interactables/portals/speed_portals/normal_speed_portal/normal_speed_portal.tscn" id="7_s0fn3"]
+[ext_resource type="PackedScene" uid="uid://bl4rl1cxdk01h" path="res://src/gameplay/interactables/portals/speed_portals/quadruple_speed_portal/quadruple_speed_portal.tscn" id="8_bk1gh"]
+[ext_resource type="PackedScene" uid="uid://bvgl24u024tgl" path="res://src/gameplay/interactables/portals/speed_portals/double_speed_portal/double_speed_portal.tscn" id="8_xckkt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rb54"]
 texture = ExtResource("1_fwfxx")
@@ -63,6 +68,9 @@ texture_region_size = Vector2i(96, 96)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hvuvs"]
 resource_name = "interactables"
+scenes/1/scene = ExtResource("2_f5tv5")
+scenes/2/scene = ExtResource("7_s0fn3")
+scenes/3/scene = ExtResource("8_xckkt")
 scenes/4/scene = ExtResource("2_lxup0")
 scenes/5/scene = ExtResource("3_naxm1")
 scenes/6/scene = ExtResource("4_xlshd")
@@ -73,6 +81,8 @@ scenes/10/scene = ExtResource("2_d41ek")
 scenes/11/scene = ExtResource("3_jdtsc")
 scenes/12/scene = ExtResource("4_tvmmm")
 scenes/13/scene = ExtResource("5_h4c70")
+scenes/14/scene = ExtResource("7_glbe7")
+scenes/15/scene = ExtResource("8_bk1gh")
 
 [resource]
 tile_size = Vector2i(96, 96)
