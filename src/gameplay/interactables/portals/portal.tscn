@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dyjqtwo1r3i4w"]
+
+[ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_m1umk"]
+[ext_resource type="Script" uid="uid://d1o02uwobm7r6" path="res://src/gameplay/interactables/portals/portal.gd" id="1_tvrr3"]
+
+[node name="Portal" type="StaticBody2D" unique_id=1288353727]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_tvrr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2131478550]
+texture = ExtResource("1_m1umk")
+region_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=680996472]
