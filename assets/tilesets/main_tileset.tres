@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c0hp21iprw3jx" path="res://src/gameplay/interactables/pads/blue_pad/blue_pad.tscn" id="4_tvmmm"]
 [ext_resource type="PackedScene" uid="uid://csfcwmg8py2hn" path="res://src/gameplay/interactables/orbs/pink_orb/pink_orb.tscn" id="4_xlshd"]
 [ext_resource type="PackedScene" uid="uid://djl6vell3llsb" path="res://src/gameplay/interactables/orbs/red_orb/red_orb.tscn" id="5_d41ek"]
+[ext_resource type="PackedScene" uid="uid://c2v2k5w02aros" path="res://src/gameplay/interactables/orbs/green_orb/green_orb.tscn" id="5_h4c70"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rb54"]
 texture = ExtResource("1_fwfxx")
@@ -71,6 +72,7 @@ scenes/9/scene = ExtResource("3_hvuvs")
 scenes/10/scene = ExtResource("2_d41ek")
 scenes/11/scene = ExtResource("3_jdtsc")
 scenes/12/scene = ExtResource("4_tvmmm")
+scenes/13/scene = ExtResource("5_h4c70")
 
 [resource]
 tile_size = Vector2i(96, 96)
