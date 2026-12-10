@@ -44,7 +44,10 @@ func _physics_process(delta: float) -> void:
 	
 	# Standard jump (no buffering).
 	if Input.is_action_just_pressed("jump") and grounded:
-		handle_jump()
+		if nearby_interactable:
+			nearby_interactable.interact(self)
+		else:
+			handle_jump()
 
 	# Buffer input only while airborne.
 	if Input.is_action_just_pressed("jump") and not grounded:
