@@ -12,5 +12,5 @@ func interact(player: CharacterBody2D) -> void:
 		player.speed_multiplier = speed_multiplier
 
 	if change_gravity:
-		if player.gravity_direction != gravity_direction:
-			player.flip_gravity()
+		player.set_gravity(gravity_direction)
+		player.handle_jump(0.7)

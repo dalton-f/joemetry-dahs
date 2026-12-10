@@ -24,11 +24,11 @@ func interact(player: CharacterBody2D) -> void:
 			player.handle_jump(1.4)
 		
 		OrbType.BLUE:
-			player.flip_gravity()
+			player.set_gravity(0)
 		
 		OrbType.BLACK:
 			player.handle_jump(-1.4)
 		
 		OrbType.GREEN:
-			player.flip_gravity()
+			player.set_gravity(0)
 			player.handle_jump(1.15)

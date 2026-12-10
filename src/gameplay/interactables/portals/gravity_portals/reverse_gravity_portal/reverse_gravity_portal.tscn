@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c34dvolgb6xqo"]
+
+[ext_resource type="PackedScene" uid="uid://dyjqtwo1r3i4w" path="res://src/gameplay/interactables/portals/portal.tscn" id="1_eikip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eikip"]
+size = Vector2(75, 200)
+
+[node name="Portal" unique_id=1288353727 instance=ExtResource("1_eikip")]
+change_gravity = true
+gravity_direction = -1
+
+[node name="Sprite2D" parent="." index="0" unique_id=2131478550]
+region_rect = Rect2(306, 576, 57, 192)
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=680996472]
+position = Vector2(6.5, -2)
+shape = SubResource("RectangleShape2D_eikip")

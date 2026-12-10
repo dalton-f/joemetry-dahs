@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://c831qf28gbpkv" path="res://src/gameplay/interactables/portals/speed_portals/normal_speed_portal/normal_speed_portal.tscn" id="7_s0fn3"]
 [ext_resource type="PackedScene" uid="uid://bl4rl1cxdk01h" path="res://src/gameplay/interactables/portals/speed_portals/quadruple_speed_portal/quadruple_speed_portal.tscn" id="8_bk1gh"]
 [ext_resource type="PackedScene" uid="uid://bvgl24u024tgl" path="res://src/gameplay/interactables/portals/speed_portals/double_speed_portal/double_speed_portal.tscn" id="8_xckkt"]
+[ext_resource type="PackedScene" uid="uid://hnvn1ihsh5v4" path="res://src/gameplay/interactables/portals/gravity_portals/normal_gravity_portal/normal_gravity_portal.tscn" id="9_4mv3q"]
+[ext_resource type="PackedScene" uid="uid://c34dvolgb6xqo" path="res://src/gameplay/interactables/portals/gravity_portals/reverse_gravity_portal/reverse_gravity_portal.tscn" id="10_ma4kp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rb54"]
 texture = ExtResource("1_fwfxx")
@@ -83,6 +85,8 @@ scenes/12/scene = ExtResource("4_tvmmm")
 scenes/13/scene = ExtResource("5_h4c70")
 scenes/14/scene = ExtResource("7_glbe7")
 scenes/15/scene = ExtResource("8_bk1gh")
+scenes/16/scene = ExtResource("9_4mv3q")
+scenes/17/scene = ExtResource("10_ma4kp")
 
 [resource]
 tile_size = Vector2i(96, 96)

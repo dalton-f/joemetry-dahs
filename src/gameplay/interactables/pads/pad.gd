@@ -22,4 +22,4 @@ func interact(player: CharacterBody2D) -> void:
 			player.handle_jump(1.8)#
 		
 		PadType.BLUE:
-			player.flip_gravity()
+			player.set_gravity(0)

@@ -79,19 +79,24 @@ func _physics_process(delta: float) -> void:
 func handle_jump(multiplier: float = 1.0) -> void:
 	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
 
-# Flips internal gravity direction, 
-# as well as insuring the up vector of the player is correct
-func flip_gravity() -> void:
-	gravity_direction *= -1
-	
-	# Flip surface safe hitbox so that the hitboxes work accurately when upside down
-	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
-	
-	var opposite_gravity = gravity_direction * -1
+# Changes gravity direction.
+# -1 = inverted gravity
+#  1 = normal gravity
+func set_gravity(direction: int = 0) -> void:
+	# Determine gravity direction
+	if direction == 0:
+		gravity_direction *= -1
+	else:
+		gravity_direction = direction
 
+	# Flip surface safe hitbox
+	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
+
+	# Update player up direction
+	var opposite_gravity = gravity_direction * -1
 	up_direction = Vector2(0, opposite_gravity)
 
-	# Reset vertical velocity to prevent any weirdness with blue orbs/pads
+	# Reset vertical velocity
 	velocity.y = 0
 
 func _handle_death() -> void:
