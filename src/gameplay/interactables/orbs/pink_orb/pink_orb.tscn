@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://csfcwmg8py2hn"]
+
+[ext_resource type="PackedScene" uid="uid://djnrfcqb63sx5" path="res://src/gameplay/interactables/orbs/orb.tscn" id="1_yltck"]
+
+[node name="Orb" unique_id=639500530 instance=ExtResource("1_yltck")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1573296031]
+region_rect = Rect2(96, 96, 96, 96)

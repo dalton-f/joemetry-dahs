@@ -5,7 +5,8 @@ enum OrbType {
 	PINK,
 	YELLOW,
 	RED,
-	BLUE
+	BLUE,
+	BLACK
 }
 
 @export var orb_type: OrbType = OrbType.PINK
@@ -20,3 +21,9 @@ func interact(player: CharacterBody2D) -> void:
 
 		OrbType.RED:
 			player.handle_jump(1.4)
+		
+		OrbType.BLUE:
+			player.flip_gravity()
+		
+		OrbType.BLACK:
+			player.handle_jump(-1.4)
