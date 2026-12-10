@@ -1,6 +1,20 @@
 class_name Player
 extends CharacterBody2D
 
+## Enums
+
+enum GameMode {
+	CUBE,
+	SHIP,
+	BALL,
+	UFO,
+	WAVE,
+	ROBOT,
+	SPIDER
+}
+
+## Constants
+
 # Normal speed value comes from 96 * 10.386 where 96 is the standardised width of each tile in game
 # and 10.386 represents how many tiles we expect the player to pass in a second
 const SPEED: float = 997.056
@@ -21,6 +35,13 @@ const DEATH_RESPAWN_DELAY: float = 0.5
 
 const BUFFER_TIME: float = 0.15
 
+const GAMEMODE_SPRITES: Dictionary = {
+	GameMode.CUBE: preload("res://assets/textures/individual/icon.png"),
+	GameMode.BALL: preload("res://assets/textures/individual/ball.png"),
+}
+
+## Variables
+
 # Determines the direction in which gravity is applied.
 #  1 = normal gravity
 # -1 = inverted gravity
@@ -38,13 +59,61 @@ var buffer_timer: float = 0.0
 # Stores the interactable currently within the player's detection area.
 var nearby_interactable: Interactable = null
 
+var current_gamemode: GameMode = GameMode.CUBE
+
+## onready Variables
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var surface_safe_hitbox: Area2D = $SurfaceSafeHitbox
+
+## Built-in Virtual Methods
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _physics_process(delta: float) -> void:
+	match current_gamemode:
+		GameMode.CUBE:
+			_process_cube(delta)
+
+	move_and_slide()
+
+## Public Methods
+
+# Applies a jump using an optional velocity multiplier.
+# The gravity direction determines whether the jump travels upwards or downwards.
+func handle_jump(multiplier: float = 1.0) -> void:
+	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
+
+# Changes the direction of gravity and updates the player's orientation accordingly.
+# Pass 0 to toggle gravity, 1 for normal gravity or -1 for inverted gravity.
+func set_gravity(direction: int = 0) -> void:
+	# Determine gravity direction
+	if direction == 0:
+		gravity_direction *= -1
+	else:
+		gravity_direction = signi(direction)
+
+	# Rotate the surface-safe hitbox to match the new gravity direction.
+	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
+
+	# Update the player's up direction to oppose gravity.
+	var opposite_gravity = gravity_direction * -1
+	up_direction = Vector2(0, opposite_gravity)
+
+	# Prevent existing vertical momentum from carrying over after the gravity change.
+	velocity.y = 0
+
+func set_gamemode(mode: GameMode) -> void:
+	if current_gamemode == mode:
+		return
+
+	current_gamemode = mode
+	sprite.texture = GAMEMODE_SPRITES[mode]
+
+## Private Methods	
+
+func _process_cube(delta: float) -> void:
 	var grounded: bool = is_on_floor()
 	
 	# Handle immediate jump input when grounded.
@@ -74,32 +143,6 @@ func _physics_process(delta: float) -> void:
 		
 	# Maintain constant horizontal movement at the current speed multiplier.
 	velocity.x = SPEED * speed_multiplier
-	
-	move_and_slide()
-
-# Applies a jump using an optional velocity multiplier.
-# The gravity direction determines whether the jump travels upwards or downwards.
-func handle_jump(multiplier: float = 1.0) -> void:
-	velocity.y = JUMP_VELOCITY * multiplier * gravity_direction
-
-# Changes the direction of gravity and updates the player's orientation accordingly.
-# Pass 0 to toggle gravity, 1 for normal gravity or -1 for inverted gravity.
-func set_gravity(direction: int = 0) -> void:
-	# Determine gravity direction
-	if direction == 0:
-		gravity_direction *= -1
-	else:
-		gravity_direction = signi(direction)
-
-	# Rotate the surface-safe hitbox to match the new gravity direction.
-	surface_safe_hitbox.global_rotation = PI if gravity_direction == -1 else 0.0
-
-	# Update the player's up direction to oppose gravity.
-	var opposite_gravity = gravity_direction * -1
-	up_direction = Vector2(0, opposite_gravity)
-
-	# Prevent existing vertical momentum from carrying over after the gravity change.
-	velocity.y = 0
 
 # Handles the player's death sequence, including the fade-out and scene reload.
 func _handle_death() -> void:
@@ -142,6 +185,8 @@ func _handle_buffered_input(delta: float) -> void:
 	# Discard the buffered input once its duration expires.
 	if buffer_timer <= 0:
 		jump_buffered = false
+
+## Signal Callbacks
 
 # Handles objects that are only safe to touch on the surface facing against gravity.
 # Contact with their sides or the opposite surface results in player death.

@@ -12,7 +12,7 @@ enum OrbType {
 
 @export var orb_type: OrbType = OrbType.PINK
 
-func interact(player: CharacterBody2D) -> void:
+func interact(player: Player) -> void:
 	match orb_type:
 		OrbType.PINK:
 			player.handle_jump(0.75)

@@ -10,7 +10,7 @@ enum PadType {
 
 @export var pad_type: PadType = PadType.PINK
 
-func interact(player: CharacterBody2D) -> void:
+func interact(player: Player) -> void:
 	match pad_type:
 		PadType.YELLOW:
 			player.handle_jump(1.5)
