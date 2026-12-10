@@ -6,4 +6,4 @@
 pad_type = 1
 
 [node name="Sprite2D" parent="." index="0" unique_id=328188930]
-region_rect = Rect2(195, 642, 91, 26)
+region_rect = Rect2(193, 573, 96, 96)

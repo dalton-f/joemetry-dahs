@@ -1,9 +1,13 @@
 [gd_resource type="TileSet" format=3 uid="uid://0ooulncu80b6"]
 
 [ext_resource type="Texture2D" uid="uid://dgitnvo6ajsca" path="res://assets/textures/spritesheets/spritesheet.png" id="1_fwfxx"]
+[ext_resource type="PackedScene" uid="uid://cykwkrr05x3oe" path="res://src/gameplay/interactables/pads/pink_pad/pink_pad.tscn" id="2_d41ek"]
 [ext_resource type="PackedScene" uid="uid://cretlb5j3gmfl" path="res://src/gameplay/interactables/orbs/yellow_orb/yellow_orb.tscn" id="2_lxup0"]
+[ext_resource type="PackedScene" uid="uid://tinr4kltrenp" path="res://src/gameplay/interactables/pads/yellow_pad/yellow_pad.tscn" id="3_hvuvs"]
+[ext_resource type="PackedScene" uid="uid://c73dg28xc02j8" path="res://src/gameplay/interactables/pads/red_pad/red_pad.tscn" id="3_jdtsc"]
 [ext_resource type="PackedScene" uid="uid://btg7axvnds2a8" path="res://src/gameplay/interactables/orbs/blue_orb/blue_orb.tscn" id="3_naxm1"]
 [ext_resource type="PackedScene" uid="uid://chabnmhxta8jj" path="res://src/gameplay/interactables/orbs/black_orb/black_orb.tscn" id="4_7tmkf"]
+[ext_resource type="PackedScene" uid="uid://c0hp21iprw3jx" path="res://src/gameplay/interactables/pads/blue_pad/blue_pad.tscn" id="4_tvmmm"]
 [ext_resource type="PackedScene" uid="uid://csfcwmg8py2hn" path="res://src/gameplay/interactables/orbs/pink_orb/pink_orb.tscn" id="4_xlshd"]
 [ext_resource type="PackedScene" uid="uid://djl6vell3llsb" path="res://src/gameplay/interactables/orbs/red_orb/red_orb.tscn" id="5_d41ek"]
 
@@ -63,6 +67,10 @@ scenes/5/scene = ExtResource("3_naxm1")
 scenes/6/scene = ExtResource("4_xlshd")
 scenes/7/scene = ExtResource("5_d41ek")
 scenes/8/scene = ExtResource("4_7tmkf")
+scenes/9/scene = ExtResource("3_hvuvs")
+scenes/10/scene = ExtResource("2_d41ek")
+scenes/11/scene = ExtResource("3_jdtsc")
+scenes/12/scene = ExtResource("4_tvmmm")
 
 [resource]
 tile_size = Vector2i(96, 96)
