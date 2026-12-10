@@ -13,4 +13,4 @@ func interact(player: CharacterBody2D) -> void:
 
 	if change_gravity:
 		player.set_gravity(gravity_direction)
-		player.handle_jump(0.7)
+		player.handle_jump(0.6)
