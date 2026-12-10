@@ -5,12 +5,7 @@ extends CharacterBody2D
 
 enum GameMode {
 	CUBE,
-	SHIP,
 	BALL,
-	UFO,
-	WAVE,
-	ROBOT,
-	SPIDER
 }
 
 ## Constants
@@ -36,7 +31,7 @@ const DEATH_RESPAWN_DELAY: float = 0.5
 const BUFFER_TIME: float = 0.15
 
 const GAMEMODE_SPRITES: Dictionary = {
-	GameMode.CUBE: preload("res://assets/textures/individual/icon.png"),
+	GameMode.CUBE: preload("res://assets/textures/individual/cube.png"),
 	GameMode.BALL: preload("res://assets/textures/individual/ball.png"),
 }
 
